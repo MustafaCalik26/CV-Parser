@@ -1,4 +1,3 @@
-# infer_t5.py
 from transformers import T5ForConditionalGeneration, T5TokenizerFast
 import torch
 
@@ -6,7 +5,6 @@ MODEL_DIR = "./t5-finetuned"
 TASK_PREFIX = "anonymize: "
 MAX_IN_LEN = 512
 
-# Model ve tokenizer'ı yükle
 tokenizer = T5TokenizerFast.from_pretrained(MODEL_DIR, local_files_only=True)
 model = T5ForConditionalGeneration.from_pretrained(MODEL_DIR, local_files_only=True)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -19,8 +17,8 @@ def anonymize(text: str) -> str:
     with torch.no_grad():
         out_ids = model.generate(
             **enc,
-            max_new_tokens=256,   # çıktı uzunluğu için daha güvenilir
-            num_beams=1,          # önce 1 kalsın, hız + deterministiklik
+            max_new_tokens=256,   
+            num_beams=1,          
             early_stopping=True
         )
     return tokenizer.decode(out_ids[0], skip_special_tokens=True)

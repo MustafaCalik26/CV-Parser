@@ -16,6 +16,8 @@ try:
 except Exception:
     _HAS_PHONENUMBERS = False
 
+    # burasi calismiyor hata veriyor chatpgt onerdi ama anlamadim ben 
+
 
 ner = pipeline(
     "ner",
