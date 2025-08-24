@@ -10,18 +10,17 @@ input_prompt = "Aşağıdaki özgeçmişten kişisel bilgileri anonimleştir:\n\
 pdf_dir = "data/cv_pdfs"
 output_file = "data/train.jsonl"
 
-
 def is_valid_pair(raw, anon):
     if len(raw.strip()) < 100 or len(anon.strip()) < 100:
         return False
     if raw.strip() == anon.strip():
         return False
-    # LINK ve ID_NUMBER da eklendi
-    tag_re = r"\[(NAME|EMAIL|PHONE|ORG|ADDRESS|LOCATION|BIRTH_DATE|NATIONALITY|GENDER|MARITAL_STATUS|LINK|ID_NUMBER)\]"
+    tag_re = r"\[(NAME|EMAIL|PHONE|ADDRESS|LOCATION|BIRTH_DATE|NATIONALITY|GENDER|MARITAL_STATUS|LINK|ID_NUMBER)\]"
     if not re.search(tag_re, anon):
         return False
+    if not any(tag in anon for tag in ["[NAME]", "[PHONE]", "[EMAIL]"]):
+        return False
     return True
-
 
 os.makedirs(os.path.dirname(output_file), exist_ok=True)
 
@@ -35,8 +34,8 @@ with open(output_file, "w", encoding="utf-8") as out_f:
 
                 if is_valid_pair(original_text, anonymized_text):
                     example = {
-                        "input": (input_prompt + original_text)[:400],
-                        "output": anonymized_text[:512]
+                        "input": input_prompt + original_text,
+                        "output": anonymized_text
                     }
                     out_f.write(json.dumps(example, ensure_ascii=False) + "\n")
                     print(f"[✓] {filename} işlendi.")

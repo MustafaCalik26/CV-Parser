@@ -17,9 +17,9 @@ def anonymize(text: str) -> str:
     with torch.no_grad():
         out_ids = model.generate(
             **enc,
-            max_new_tokens=256,   
-            num_beams=1,          
-            early_stopping=True
+            max_new_tokens=512,   
+            num_beams=4,        
+            do_sample=False
         )
     return tokenizer.decode(out_ids[0], skip_special_tokens=True)
 
@@ -27,10 +27,12 @@ if __name__ == "__main__":
     input_text = """Aşağıdaki özgeçmişten kişisel bilgileri anonimleştir:
 
 Özgeçmiş
-Ad Soyad: DEFNE YILMAZ
+Ad Soyad: Defne Yilmaz
 Telefon: 05123456789
-E-posta: example@gmail.com
+E-posta: defneyilmaz@gmail.com
 Adres: Üsküdar/İstanbul
+2017 yilinda x sirketine staj yaptim ve mezun oldugumda orada 2 sene calismaya devam ettim
+java,python dillerine hakimim ve full stack calisabiliyorum
 
 """
 
